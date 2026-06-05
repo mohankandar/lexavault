@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.lexavault</groupId>
+        <artifactId>lexavault-service-parent</artifactId>
+        <version>0.1.2-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>lexavault-infrastructure</artifactId>
+    <name>lexavault-infrastructure</name>
+    <description>Persistence adapters, storage, audit, OCR/AI provider implementations. Uses IDP framework starters.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.lexavault</groupId>
+            <artifactId>lexavault-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lexavault</groupId>
+            <artifactId>lexavault-application</artifactId>
+        </dependency>
+
+        <!-- IDP Framework starters -->
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-data</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-storage</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-audit</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-observability</artifactId>
+        </dependency>
+
+        <!-- Test only -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

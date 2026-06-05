@@ -1,0 +1,89 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.lexavault</groupId>
+        <artifactId>lexavault-service-parent</artifactId>
+        <version>0.1.2-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>lexavault-api</artifactId>
+    <name>lexavault-api</name>
+    <description>REST API, DTOs, authentication edge, and Spring Boot composition module for V1.</description>
+
+    <dependencies>
+        <!-- Application layer (use cases, ports) -->
+        <dependency>
+            <groupId>com.lexavault</groupId>
+            <artifactId>lexavault-application</artifactId>
+        </dependency>
+
+        <!-- Infrastructure (port implementations, wired at composition) -->
+        <dependency>
+            <groupId>com.lexavault</groupId>
+            <artifactId>lexavault-infrastructure</artifactId>
+        </dependency>
+
+        <!-- IDP Framework starters -->
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-observability</artifactId>
+        </dependency>
+
+        <!-- Spring Boot -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Test only -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring.boot.version}</version>
+                <!--
+                    Unit 1 has no Spring Boot main class yet.
+                    Re-enable repackage in the API module when the runnable
+                    application class is introduced in the API/security unit.
+                -->
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
